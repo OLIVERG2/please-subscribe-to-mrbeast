@@ -184,14 +184,15 @@
         .brand-logo {
             font-family: var(--font-display);
             font-weight: 900;
-            font-size: 1.1rem;
-            letter-spacing: 4px;
+            font-size: 1.05rem;
+            letter-spacing: 3px;
             text-transform: uppercase;
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 12px;
             color: #ffffff;
             text-decoration: none;
+            flex-shrink: 0;
         }
 
         .brand-logo::before {
@@ -218,22 +219,25 @@
 
         .nav-links {
             display: flex;
-            gap: 2.2rem;
+            gap: 1.5rem;
             list-style: none;
             align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
         }
 
         .nav-links a {
             color: var(--text-muted);
             text-decoration: none;
             font-family: var(--font-mono);
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             font-weight: 500;
-            letter-spacing: 2px;
+            letter-spacing: 1.5px;
             text-transform: uppercase;
             transition: color 0.3s ease;
             padding: 0.4rem 0;
             position: relative;
+            white-space: nowrap;
         }
 
         .nav-links a:hover {
@@ -253,6 +257,7 @@
             padding: 4px 10px;
             border-radius: 2px;
             letter-spacing: 1px;
+            flex-shrink: 0;
         }
 
         .status-dot {
@@ -262,6 +267,20 @@
             border-radius: 50%;
             box-shadow: 0 0 8px var(--accent-emerald);
             animation: statusBlink 1.5s infinite alternate ease-in-out;
+        }
+
+        /* Mobile Navigation Drawer Button */
+        .mobile-menu-btn {
+            display: none;
+            background: rgba(0, 240, 255, 0.08);
+            border: 1px solid var(--border-cyan);
+            color: var(--accent-cyan);
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            letter-spacing: 1px;
         }
 
         /* ==========================================================================
@@ -281,7 +300,7 @@
         .cb-tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
         .cb-tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
         .cb-bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
-        .cb-br { bottom: -1px; right: -1px; border-width: 0 2px 0 0; }
+        .cb-br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
 
         .bracket-gold .corner-bracket { border-color: var(--accent-gold); }
         .bracket-purple .corner-bracket { border-color: var(--accent-purple); }
@@ -290,7 +309,7 @@
         .glass-panel {
             background: var(--bg-card);
             border: 1px solid var(--border-line);
-            padding: 3rem;
+            padding: 2.8rem;
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             position: relative;
@@ -312,6 +331,8 @@
             border-bottom: 1px solid var(--border-line);
             padding-bottom: 1.5rem;
             position: relative;
+            flex-wrap: wrap;
+            gap: 1rem;
         }
 
         .section-header::after {
@@ -348,10 +369,10 @@
 
         .section-title {
             font-family: var(--font-display);
-            font-size: clamp(2rem, 3.5vw, 3.2rem);
+            font-size: clamp(1.9rem, 3.4vw, 3.1rem);
             text-transform: uppercase;
             font-weight: 800;
-            letter-spacing: -1px;
+            letter-spacing: -0.5px;
             margin-top: 0.5rem;
             line-height: 1.1;
             background: linear-gradient(180deg, #ffffff 40%, #94a3b8 100%);
@@ -359,16 +380,23 @@
             -webkit-text-fill-color: transparent;
         }
 
+        .section-sys-code {
+            font-family: var(--font-mono);
+            color: var(--accent-gold);
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+        }
+
         /* ==========================================================================
            05. HERO SECTION
            ========================================================================== */
         .hero-section {
             min-height: 100vh;
-            padding: 140px 4% 80px 4%;
+            padding: 130px 4% 80px 4%;
             display: grid;
-            grid-template-columns: 1fr 1.1fr;
+            grid-template-columns: 1.05fr 1fr;
             align-items: center;
-            gap: 4rem;
+            gap: 3.5rem;
             position: relative;
         }
 
@@ -378,7 +406,7 @@
             font-size: 0.75rem;
             font-weight: 600;
             letter-spacing: 4px;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.4rem;
             display: flex;
             align-items: center;
             gap: 12px;
@@ -395,11 +423,11 @@
 
         .hero-title {
             font-family: var(--font-display);
-            font-size: clamp(2.6rem, 4.8vw, 4.8rem);
+            font-size: clamp(2.5rem, 4.6vw, 4.6rem);
             font-weight: 900;
             text-transform: uppercase;
-            line-height: 1.02;
-            margin-bottom: 1.8rem;
+            line-height: 1.04;
+            margin-bottom: 1.6rem;
             background: linear-gradient(180deg, #ffffff 30%, #64748b 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -407,19 +435,82 @@
 
         .hero-desc {
             color: var(--text-muted);
-            font-size: 1.02rem;
+            font-size: 1rem;
             font-weight: 300;
-            max-width: 580px;
+            max-width: 600px;
             line-height: 1.85;
-            margin-bottom: 2.2rem;
+            margin-bottom: 2rem;
             border-left: 2px solid var(--accent-cyan);
-            padding-left: 1.5rem;
+            padding-left: 1.4rem;
+        }
+
+        .telemetry-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.2rem;
+            margin-top: 2rem;
+            padding-top: 1.6rem;
+            border-top: 1px solid var(--border-line);
+        }
+
+        .telemetry-item {
+            font-family: var(--font-mono);
+            padding: 0.9rem 1rem;
+            background: rgba(6, 11, 24, 0.75);
+            border: 1px solid var(--border-line);
+            border-left: 2px solid var(--accent-cyan);
+            border-radius: 4px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .telemetry-item:hover {
+            transform: translateY(-2px);
+            border-color: var(--border-cyan);
+        }
+
+        .telemetry-item.gold-accent {
+            border-left-color: var(--accent-gold);
+        }
+
+        .telemetry-item.emerald-accent {
+            border-left-color: var(--accent-emerald);
+        }
+
+        .telemetry-val {
+            font-family: var(--font-display);
+            font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+            color: var(--accent-cyan);
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .telemetry-item.gold-accent .telemetry-val {
+            color: var(--accent-gold);
+        }
+
+        .telemetry-item.emerald-accent .telemetry-val {
+            color: var(--accent-emerald);
+        }
+
+        .telemetry-lbl {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            margin-top: 0.4rem;
+        }
+
+        .telemetry-sub {
+            font-size: 0.62rem;
+            color: #cbd5e1;
+            margin-top: 0.25rem;
+            opacity: 0.85;
         }
 
         /* Single Photo Card Component */
         .photo-viewer-card {
             width: 100%;
-            height: 560px;
+            min-height: 540px;
             background: var(--bg-card);
             border: 1px solid var(--border-cyan);
             position: relative;
@@ -436,18 +527,19 @@
         .photo-viewport {
             position: relative;
             width: 100%;
-            height: 440px;
+            height: 430px;
             background: #030712;
             border: 1px solid var(--border-line);
             border-radius: 4px;
             overflow: hidden;
+            margin: 0.9rem 0;
         }
 
         .main-photo-img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            filter: contrast(1.15) saturate(1.25);
+            filter: contrast(1.12) saturate(1.2);
             transition: transform 0.7s var(--ease-expo-out);
         }
 
@@ -455,67 +547,176 @@
             transform: scale(1.03);
         }
 
-        .telemetry-bar {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 1.5rem;
-            margin-top: 2rem;
-            padding-top: 1.5rem;
-            border-top: 1px solid var(--border-line);
-        }
-
-        .telemetry-item {
-            font-family: var(--font-mono);
-            padding-left: 12px;
-            border-left: 2px solid var(--border-line);
-        }
-
-        .telemetry-val {
-            font-family: var(--font-display);
-            font-size: 1.4rem;
-            color: var(--accent-cyan);
-            font-weight: 700;
-        }
-
-        .telemetry-lbl {
-            font-size: 0.65rem;
-            color: var(--text-muted);
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            margin-top: 0.3rem;
-        }
-
         /* ==========================================================================
-           06. CONTENT SECTIONS & PROBLEM STATEMENT
+           06. CONTENT SECTIONS, PROBLEM & SOLUTION
            ========================================================================== */
         .content-section {
-            padding: 7rem 4%;
-            min-height: 80vh;
+            padding: 6rem 4%;
             display: flex;
             flex-direction: column;
             justify-content: center;
             position: relative;
         }
 
-        .problem-statement-box {
-            font-size: 1.15rem;
+        .dual-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.2rem;
+            align-items: stretch;
+        }
+
+        .card-kicker {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--accent-cyan);
+            margin-bottom: 0.8rem;
+            display: inline-block;
+            padding: 3px 9px;
+            background: var(--accent-cyan-dim);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            border-radius: 2px;
+        }
+
+        .card-kicker.gold {
+            color: var(--accent-gold);
+            background: var(--accent-gold-dim);
+            border-color: rgba(255, 158, 0, 0.35);
+        }
+
+        .card-kicker.purple {
+            color: var(--accent-purple);
+            background: var(--accent-purple-dim);
+            border-color: rgba(168, 85, 247, 0.35);
+        }
+
+        .card-kicker.emerald {
+            color: var(--accent-emerald);
+            background: rgba(16, 185, 129, 0.12);
+            border-color: rgba(16, 185, 129, 0.35);
+        }
+
+        .panel-heading {
+            font-family: var(--font-display);
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: #ffffff;
+            text-transform: uppercase;
+            margin-bottom: 1.2rem;
+            letter-spacing: 0.5px;
+        }
+
+        .body-copy {
+            font-size: 0.96rem;
             color: var(--text-main);
-            line-height: 1.95;
+            line-height: 1.88;
             font-weight: 300;
         }
 
-        .problem-highlight {
+        .body-copy + .body-copy {
+            margin-top: 1.1rem;
+        }
+
+        .highlight-gold {
             color: var(--accent-gold);
             font-weight: 600;
         }
 
+        .highlight-cyan {
+            color: var(--accent-cyan);
+            font-weight: 600;
+        }
+
+        /* Spec Pill Row & Lunar Use Chips */
+        .spec-chip-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.9rem;
+            margin-top: 1.6rem;
+        }
+
+        .spec-chip {
+            background: rgba(3, 7, 18, 0.8);
+            border: 1px solid var(--border-line);
+            border-left: 2px solid var(--accent-gold);
+            padding: 0.85rem 1rem;
+            border-radius: 4px;
+        }
+
+        .spec-chip-title {
+            font-family: var(--font-display);
+            font-size: 0.8rem;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .spec-chip-desc {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        .volume-callout-banner {
+            margin-top: 2rem;
+            padding: 1.4rem 1.8rem;
+            background: linear-gradient(90deg, rgba(0, 240, 255, 0.1) 0%, rgba(255, 158, 0, 0.08) 100%);
+            border: 1px solid var(--border-cyan);
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .volume-callout-label {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-cyan);
+        }
+
+        .volume-callout-value {
+            font-family: var(--font-display);
+            font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+            font-weight: 900;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+
         /* ==========================================================================
-           07. PROTOTYPE GALLERY GRID (2 PHOTOS)
+           07. PROTOTYPE ITERATIONS & GALLERY GRID
            ========================================================================== */
+        .prototype-narrative-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr 1fr;
+            gap: 1.8rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .proto-spec-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-line);
+            padding: 2.2rem;
+            border-radius: 4px;
+            position: relative;
+            backdrop-filter: blur(20px);
+            transition: all 0.4s var(--ease-out-cubic);
+        }
+
+        .proto-spec-card:hover {
+            border-color: var(--border-cyan);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(0, 240, 255, 0.12);
+        }
+
         .photo-gallery-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 2rem;
+            margin-bottom: 2.2rem;
         }
 
         .gallery-card {
@@ -563,6 +764,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 1rem;
         }
 
         .gallery-title {
@@ -583,19 +785,18 @@
             border: 1px solid var(--accent-cyan);
             color: var(--accent-cyan);
             font-size: 0.6rem;
-            padding: 3px 8px;
+            padding: 4px 9px;
             border-radius: 2px;
             letter-spacing: 1px;
             text-transform: uppercase;
+            white-space: nowrap;
         }
 
-        /* ==========================================================================
-           08. PROTOTYPE REASON SECTION (1 BOX)
-           ========================================================================== */
+        /* Prototype Reason Box */
         .single-reason-card {
             background: var(--bg-card);
             border: 1px solid var(--border-line);
-            padding: 3rem;
+            padding: 2.8rem;
             border-radius: 4px;
             position: relative;
             transition: all 0.4s ease;
@@ -608,18 +809,18 @@
 
         .reason-num {
             font-family: var(--font-display);
-            font-size: 2.5rem;
+            font-size: 2.2rem;
             font-weight: 900;
             color: var(--accent-gold);
             opacity: 0.9;
-            margin-bottom: 0.8rem;
+            margin-bottom: 0.6rem;
         }
 
         .reason-title {
             font-family: var(--font-display);
-            font-size: 1.4rem;
+            font-size: 1.35rem;
             color: #ffffff;
-            margin-bottom: 1rem;
+            margin-bottom: 0.9rem;
             text-transform: uppercase;
             letter-spacing: 1px;
         }
@@ -627,12 +828,107 @@
         .reason-text {
             font-size: 0.95rem;
             color: var(--text-muted);
-            line-height: 1.95;
+            line-height: 1.9;
             font-weight: 300;
         }
 
         /* ==========================================================================
-           09. CREW SECTION
+           08. RESEARCH & MATERIALS SECTION
+           ========================================================================== */
+        .materials-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.1rem;
+            margin-top: 1.4rem;
+        }
+
+        .material-item {
+            background: rgba(3, 7, 18, 0.85);
+            border: 1px solid var(--border-line);
+            border-left: 3px solid var(--accent-cyan);
+            padding: 1.1rem 1.3rem;
+            border-radius: 4px;
+            transition: border-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .material-item:hover {
+            border-color: var(--border-cyan);
+            transform: translateX(4px);
+        }
+
+        .material-item:nth-child(2) {
+            border-left-color: var(--accent-gold);
+        }
+
+        .material-item:nth-child(3) {
+            border-left-color: var(--accent-emerald);
+        }
+
+        .material-name {
+            font-family: var(--font-display);
+            font-size: 0.95rem;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.3rem;
+        }
+
+        .material-detail {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.65;
+        }
+
+        /* ==========================================================================
+           09. NEXT STEPS & ROADMAP SECTION
+           ========================================================================== */
+        .roadmap-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1.2rem;
+        }
+
+        .roadmap-item {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            background: rgba(3, 7, 18, 0.75);
+            border: 1px solid var(--border-line);
+            padding: 1.1rem 1.2rem;
+            border-radius: 4px;
+        }
+
+        .roadmap-index {
+            font-family: var(--font-display);
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+            background: var(--accent-gold-dim);
+            border: 1px solid rgba(255, 158, 0, 0.4);
+            padding: 4px 8px;
+            border-radius: 2px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .roadmap-index.cyan {
+            color: var(--accent-cyan);
+            background: var(--accent-cyan-dim);
+            border-color: rgba(0, 240, 255, 0.4);
+        }
+
+        .roadmap-text {
+            font-size: 0.88rem;
+            color: var(--text-main);
+            line-height: 1.75;
+            font-weight: 300;
+        }
+
+        /* ==========================================================================
+           10. CREW SECTION
            ========================================================================== */
         .team-grid {
             display: grid;
@@ -695,14 +991,16 @@
         }
 
         /* ==========================================================================
-           10. FOOTER
+           11. FOOTER
            ========================================================================== */
         footer {
-            padding: 4rem 4% 3rem 4%;
+            padding: 3.5rem 4% 3rem 4%;
             border-top: 1px solid var(--border-line);
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
             font-family: var(--font-mono);
             font-size: 0.75rem;
             color: var(--text-muted);
@@ -710,7 +1008,7 @@
         }
 
         /* ==========================================================================
-           11. KEYFRAME ANIMATIONS & RESPONSIVE
+           12. KEYFRAME ANIMATIONS & RESPONSIVE BREAKPOINTS
            ========================================================================== */
         @keyframes pulseGlow {
             0%, 100% { opacity: 1; box-shadow: 0 0 10px var(--accent-cyan); }
@@ -722,16 +1020,72 @@
             100% { opacity: 1; }
         }
 
-        @media (max-width: 1100px) {
-            .hero-section { grid-template-columns: 1fr; }
-            .photo-gallery-grid { grid-template-columns: 1fr; }
-            .team-grid { grid-template-columns: repeat(2, 1fr); }
+        @media (max-width: 1200px) {
+            .prototype-narrative-grid {
+                grid-template-columns: 1fr;
+            }
+            .system-status-indicator {
+                display: none;
+            }
         }
 
-        @media (max-width: 700px) {
-            .nav-links { display: none; }
-            .team-grid { grid-template-columns: 1fr; }
-            .telemetry-bar { grid-template-columns: repeat(2, 1fr); }
+        @media (max-width: 1050px) {
+            .hero-section {
+                grid-template-columns: 1fr;
+                padding-top: 115px;
+            }
+            .dual-grid {
+                grid-template-columns: 1fr;
+            }
+            .photo-gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 820px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                flex-direction: column;
+                background: rgba(1, 2, 6, 0.98);
+                border-bottom: 1px solid var(--border-cyan);
+                padding: 1.2rem 4%;
+                gap: 0.9rem;
+                align-items: flex-start;
+            }
+            .nav-links.open {
+                display: flex;
+            }
+            .mobile-menu-btn {
+                display: inline-block;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+            .telemetry-bar {
+                grid-template-columns: 1fr;
+            }
+            .spec-chip-grid {
+                grid-template-columns: 1fr;
+            }
+            .glass-panel, .proto-spec-card, .single-reason-card {
+                padding: 1.8rem;
+            }
+            .photo-viewport {
+                height: 300px;
+            }
+            .photo-viewer-card {
+                min-height: auto;
+            }
         }
     </style>
 </head>
@@ -745,33 +1099,52 @@
     <!-- Navigation Bar -->
     <nav class="navbar" id="mainNavbar">
         <a href="#hero" class="brand-logo">
-            NASA HUNCH <span class="brand-badge">Nasa Hunch</span>
+            NASA HUNCH <span class="brand-badge">LUNAR LOGISTICS</span>
         </a>
 
-        <ul class="nav-links">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">MENU // NAV</button>
+
+        <ul class="nav-links" id="navLinks">
             <li><a href="#hero">01 // OVERVIEW</a></li>
-            <li><a href="#problem">02 // THE PROBLEM</a></li>
-            <li><a href="#gallery">03 // PROTOTYPE PHOTOS</a></li>
-            <li><a href="#reason">04 // PROTOTYPE REASON</a></li>
-            <li><a href="#crew">05 // CREW</a></li>
+            <li><a href="#problem-solution">02 // PROBLEM & SOLUTION</a></li>
+            <li><a href="#prototype">03 // PROTOTYPE</a></li>
+            <li><a href="#research-materials">04 // RESEARCH & MATERIALS</a></li>
+            <li><a href="#next-steps">05 // NEXT STEPS</a></li>
+            <li><a href="#crew">06 // CREW</a></li>
         </ul>
 
         <div class="system-status-indicator">
             <div class="status-dot"></div>
-            <span>SYSTEMS NOMINAL</span>
+            <span>PDR PROTOTYPE</span>
         </div>
     </nav>
 
     <!-- Section 01: Hero Overview -->
     <section id="hero" class="hero-section">
         <div class="hero-content">
-            <div class="hero-tag">Elevating Space Logistics</div>
-            <h1 class="hero-title">Think Outside the Box</h1>
+            <div class="hero-tag">NASA HUNCH Design Challenge // 1/3 Scale Modular Cargo</div>
+            <h1 class="hero-title">Thinking Outside the Box</h1>
             <p class="hero-desc">
-                Changing the way we look at packaging forever.
+                Changing the way we look at space packaging forever. Our team set out to design a 1/3 scale cargo box that survives the extreme forces of a rocket launch, stacks cleanly with smooth interiors, and quickly transforms on the Moon into foundations, ramps, shelves, and more.
             </p>
 
-            
+            <!-- Key Project Highlights Bar -->
+            <div class="telemetry-bar">
+                <div class="telemetry-item">
+                    <div class="telemetry-val">1/3 SCALE</div>
+                    <div class="telemetry-lbl">Scaled Container</div>
+                    <div class="telemetry-sub">Stackable with smooth interiors</div>
+                </div>
+                <div class="telemetry-item gold-accent">
+                    <div class="telemetry-val">2,460,375 mm³</div>
+                    <div class="telemetry-lbl">Total Volume</div>
+                    <div class="telemetry-sub">Different dimensions, same volume</div>
+                </div>
+                <div class="telemetry-item emerald-accent">
+                    <div class="telemetry-val">MULTI-USE</div>
+                    <div class="telemetry-lbl">Lunar Repurposing</div>
+                    <div class="telemetry-sub">Foundations, ramps, shelves &amp; more</div>
+                </div>
             </div>
         </div>
 
@@ -782,53 +1155,156 @@
             <div class="corner-bracket cb-br"></div>
 
             <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-line); padding-bottom: 0.8rem; font-family: var(--font-mono); font-size: 0.65rem; color: var(--accent-cyan); letter-spacing: 2px;">
-                <div>OPTICAL FLIGHT RECON // PROTOTYPE HARDWARE</div>
-                <div style="color: var(--accent-gold);">STATUS: ACTIVE MODEL</div>
+                <div>PROTOTYPE SHOWCASE // 1/3 SCALE MODEL</div>
+                <div style="color: var(--accent-gold);">LUNAR CARGO CONCEPT</div>
             </div>
 
             <div class="photo-viewport">
-                <img id="heroImage" src="download.png" alt="Space Flight Hardware Prototype Photo" class="main-photo-img">
+                <img id="heroImage" src="download.png" onerror="this.onerror=null;this.src='https://placehold.co/900x600/030712/00f0ff?text=NASA+HUNCH+MODULAR+BOX+PROTOTYPE';" alt="Space Flight Hardware Prototype Photo" class="main-photo-img">
             </div>
 
             <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); border-top: 1px solid var(--border-line); padding-top: 0.8rem; display: flex; justify-content: space-between; align-items: center;">
-                <span><strong>CAPTION:</strong>Nasa Hunch</span>
-                <span style="color: var(--accent-cyan);">HIGH-RES VIEW</span>
+                <span><strong>CAPTION:</strong> NASA HUNCH Multi-Configuration Lunar Cargo Box</span>
+                <span style="color: var(--accent-cyan);">1/3 SCALE</span>
             </div>
         </div>
     </section>
 
-    <!-- Section 02: The Problem -->
-    <section id="problem" class="content-section">
+    <!-- Section 02: The Problem & Solution -->
+    <section id="problem-solution" class="content-section">
         <div class="section-header">
             <div>
-                <div class="section-tag">01 // Deseign CHALLENGE</div>
-                <h2 class="section-title">THE PROBLEM</h2>
+                <div class="section-tag">01 // CHALLENGE &amp; CONCEPT</div>
+                <h2 class="section-title">THE PROBLEM &amp; SOLUTION</h2>
             </div>
-            <div style="font-family: var(--font-mono); color: var(--accent-gold);">SYS_REF: ISS-LOGISTICS</div>
+            <div class="section-sys-code">1/3 SCALE // VOLUME: 2,460,375 MM³</div>
         </div>
 
-        <div class="glass-panel bracket-purple">
-            <div class="corner-bracket cb-tl"></div>
-            <div class="corner-bracket cb-tr"></div>
-            <div class="corner-bracket cb-bl"></div>
-            <div class="corner-bracket cb-br"></div>
+        <div class="dual-grid">
+            <!-- The Problem Card -->
+            <div class="glass-panel bracket-purple">
+                <div class="corner-bracket cb-tl"></div>
+                <div class="corner-bracket cb-tr"></div>
+                <div class="corner-bracket cb-bl"></div>
+                <div class="corner-bracket cb-br"></div>
 
-            <div class="problem-statement-box">
-               Standard space cargo containers create non-reusable waste because permanent fasteners prevent on-site repurposing after transit. To address this, there is a need to design and fabricate a modular cargo locker prototype—built to at least a 1/3 scale of standard flight locker dimensions (20.32 in W × 17.34 in D × 10.71 in H)—using rivetless, tool-light connections. The prototype must protect cargo during transit, allow quick disassembly, and reassemble into at least three distinct, useful secondary items (such as a work table, storage rack, or wall panel) to support lunar base operations.
+                <span class="card-kicker purple">THE PROBLEM</span>
+                <h3 class="panel-heading">Beyond Single-Use Cargo Containers</h3>
+                <p class="body-copy">
+                    Our challenge for this project is to <span class="highlight-gold">design, build, and test a scaled box</span> that, in addition to being used as a storage container during a rocket launch, can also be transformed into something genuinely useful on the Moon.
+                </p>
+                <p class="body-copy">
+                    Because astronauts need equipment fast once they land, the box has to be <span class="highlight-gold">reassembled quickly on the lunar surface</span> while still being tough enough to <span class="highlight-cyan">withstand the extreme forces of launch</span>. To fit mission requirements, our box is built at a <span class="highlight-cyan">1/3 scale size</span>, has <span class="highlight-cyan">smooth interiors</span> so cargo isn't damaged, and is designed to be easily <span class="highlight-cyan">stacked</span>.
+                </p>
+            </div>
+
+            <!-- The Solution Card -->
+            <div class="glass-panel bracket-gold">
+                <div class="corner-bracket cb-tl"></div>
+                <div class="corner-bracket cb-tr"></div>
+                <div class="corner-bracket cb-bl"></div>
+                <div class="corner-bracket cb-br"></div>
+
+                <span class="card-kicker gold">OUR SOLUTION</span>
+                <h3 class="panel-heading">One Box, Many Uses on the Moon</h3>
+                <p class="body-copy">
+                    We decided the box didn't have to be just one thing—<span class="highlight-gold">it could be many things</span>. Multiple uses are a huge win for spaceflight because having even just two uses means you suddenly get <span class="highlight-cyan">double the functionality</span> out of the exact same container.
+                </p>
+                <p class="body-copy">
+                    Once the cargo is unloaded on the Moon, the panels can be taken apart and reconfigured into practical gear for a lunar base:
+                </p>
+
+                <div class="spec-chip-grid">
+                    <div class="spec-chip">
+                        <div class="spec-chip-title">01 // Foundations</div>
+                        <div class="spec-chip-desc">Sturdy base support pads for lunar equipment</div>
+                    </div>
+                    <div class="spec-chip">
+                        <div class="spec-chip-title">02 // Ramps</div>
+                        <div class="spec-chip-desc">Angled ramps for moving gear and rovers</div>
+                    </div>
+                    <div class="spec-chip">
+                        <div class="spec-chip-title">03 // Shelves</div>
+                        <div class="spec-chip-desc">Storage shelving to organize habitat supplies</div>
+                    </div>
+                    <div class="spec-chip">
+                        <div class="spec-chip-title">04 // Storage &amp; More</div>
+                        <div class="spec-chip-desc">Custom enclosures and everyday base furniture</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Volume Callout Banner -->
+        <div class="volume-callout-banner">
+            <div>
+                <div class="volume-callout-label">SCALED VOLUME CONSISTENCY</div>
+                <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;">
+                    Even as we adjust wall proportions for easier handling and transformation, we maintain the exact same internal capacity.
+                </div>
+            </div>
+            <div style="text-align: right;">
+                <div class="volume-callout-value">2,460,375 mm³</div>
+                <div style="font-size: 0.72rem; color: var(--accent-gold); letter-spacing: 1.5px; text-transform: uppercase;">
+                    Different Dimensions, Same Total Volume
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Section 03: Prototype Photos (2 Photos) -->
-    <section id="gallery" class="content-section">
+    <!-- Section 03: Prototype & Hardware Gallery -->
+    <section id="prototype" class="content-section">
         <div class="section-header">
             <div>
-                <div class="section-tag">02 // HARDWARE GALLERY</div>
-                <h2 class="section-title">PROTOTYPE PHOTOS</h2>
+                <div class="section-tag">02 // BUILDING &amp; TESTING</div>
+                <h2 class="section-title">PROTOTYPE &amp; GALLERY</h2>
             </div>
-            <div style="font-family: var(--font-mono); color: var(--accent-cyan);">PHYSICAL BUILD UNITS</div>
+            <div class="section-sys-code">3D PRINTS &amp; LASER-CUT WOOD</div>
         </div>
 
+        <!-- Prototype Development Narrative -->
+        <div class="prototype-narrative-grid">
+            <div class="proto-spec-card bracket-cyan">
+                <div class="corner-bracket cb-tl"></div>
+                <div class="corner-bracket cb-tr"></div>
+                <div class="corner-bracket cb-bl"></div>
+                <div class="corner-bracket cb-br"></div>
+
+                <span class="card-kicker">HOW WE BUILT IT</span>
+                <h3 class="panel-heading" style="font-size: 1.2rem;">3D Printing &amp; Laser Cutting</h3>
+                <p class="body-copy" style="font-size: 0.9rem;">
+                    Our prototype is meant to show the rough design and working mechanics of what we are making. We built our current prototypes using <span class="highlight-cyan">3D prints</span> for custom hinges and joints alongside <span class="highlight-gold">laser-cut wood</span> for the flat box walls.
+                </p>
+            </div>
+
+            <div class="proto-spec-card bracket-purple">
+                <div class="corner-bracket cb-tl"></div>
+                <div class="corner-bracket cb-tr"></div>
+                <div class="corner-bracket cb-bl"></div>
+                <div class="corner-bracket cb-br"></div>
+
+                <span class="card-kicker purple">PROTOTYPE 01 // RATCHET DESIGN</span>
+                <h3 class="panel-heading" style="font-size: 1.2rem;">6-Sided BOA Dial Concept</h3>
+                <p class="body-copy" style="font-size: 0.9rem;">
+                    The first prototype we created was a 6-sided box with interlocking plates held together by a <span class="highlight-cyan">ratchet system</span>—inspired by <span class="highlight-gold">BOA dials on snowboard boots</span>—so the panels could be cinched tight or released quickly.
+                </p>
+            </div>
+
+            <div class="proto-spec-card bracket-gold">
+                <div class="corner-bracket cb-tl"></div>
+                <div class="corner-bracket cb-tr"></div>
+                <div class="corner-bracket cb-bl"></div>
+                <div class="corner-bracket cb-br"></div>
+
+                <span class="card-kicker gold">PROTOTYPE 02 // PIN HINGES</span>
+                <h3 class="panel-heading" style="font-size: 1.2rem;">Removable Door-Style Pins</h3>
+                <p class="body-copy" style="font-size: 0.9rem;">
+                    We also built a box with a <span class="highlight-gold">pin hinge system</span>, just like on a door, where the <span class="highlight-cyan">central pin can be pulled out</span> to remove the sides. Once detached, those sides can be put back together into completely different things.
+                </p>
+            </div>
+        </div>
+
+        <!-- Prototype Photos (2 Existing Cards) -->
         <div class="photo-gallery-grid">
             <div class="gallery-card bracket-cyan">
                 <div class="corner-bracket cb-tl"></div>
@@ -837,7 +1313,7 @@
                 <div class="corner-bracket cb-br"></div>
 
                 <div class="gallery-img-container">
-                    <img src="Screenshot 2026-10-07 07.10.29.png" alt="Prototype Photo 1" class="gallery-img">
+                    <img src="Screenshot 2026-10-07 07.10.29.png" onerror="this.onerror=null;this.src='https://placehold.co/800x500/030712/00f0ff?text=PROTOTYPE+PHOTO+01+-+LASER+CUT+ASSEMBLY';" alt="Prototype Photo 1" class="gallery-img">
                 </div>
 
                 <div class="gallery-meta">
@@ -856,52 +1332,178 @@
                 <div class="corner-bracket cb-br"></div>
 
                 <div class="gallery-img-container">
-                    <img src="Screenshot 2026-10-07 07.11.15.png" alt="Prototype Photo 2" class="gallery-img">
+                    <img src="Screenshot 2026-10-07 07.11.15.png" onerror="this.onerror=null;this.src='https://placehold.co/800x500/030712/ff9e00?text=PROTOTYPE+PHOTO+02+-+PIN+JOINT+MECHANISM';" alt="Prototype Photo 2" class="gallery-img">
                 </div>
 
                 <div class="gallery-meta">
                     <div>
                         <div class="gallery-title">PROTOTYPE PHOTO 02</div>
-                        <div class="gallery-caption">Interlocking Joint & Crease Detail Demonstration</div>
+                        <div class="gallery-caption">Interlocking Joint &amp; Removable Pin Detail</div>
                     </div>
                     <span class="gallery-badge">MECHANISM</span>
                 </div>
             </div>
         </div>
-    </section>
 
-    <!-- Section 04: Prototype Reason (1 Box) -->
-    <section id="reason" class="content-section">
-        <div class="section-header">
-            <div>
-                <div class="section-tag">03 // DESIGN RATIONALE</div>
-                <h2 class="section-title">PROTOTYPE REASON</h2>
-            </div>
-            <div style="font-family: var(--font-mono); color: var(--accent-gold);">BUILD PURPOSE & OBJECTIVES</div>
-        </div>
-
+        <!-- Prototype Reason Box -->
         <div class="single-reason-card bracket-gold">
             <div class="corner-bracket cb-tl"></div>
             <div class="corner-bracket cb-tr"></div>
             <div class="corner-bracket cb-bl"></div>
             <div class="corner-bracket cb-br"></div>
             
-            <div class="reason-num">01</div>
+            <div class="reason-num">01 // WHY WE CHOSE THIS DESIGN</div>
             <h3 class="reason-title">PRIMARY PROTOTYPE REASONING</h3>
             <p class="reason-text">
-                In the end, we decided to go for a more optimised design with the joints locked together by a little cylinder. The reason we chose this is because wth variable joint locations, the more shapes we could possibly make without having to redesign our entire mechanism. And the more possibilities of things we could turn it into.
+                In the end, we decided to go with a cleaner, more optimized design where the joints lock together using a small cylindrical pin. With variable joint locations, we can build way more shapes without having to redesign the whole locking mechanism—giving astronauts a lot more possibilities for what they can turn the box into.
             </p>
         </div>
     </section>
 
-    <!-- Section 05: Crew Dossier -->
+    <!-- Section 04: Research & Materials -->
+    <section id="research-materials" class="content-section">
+        <div class="section-header">
+            <div>
+                <div class="section-tag">03 // BACKGROUND &amp; BUILD SPECS</div>
+                <h2 class="section-title">RESEARCH &amp; MATERIALS</h2>
+            </div>
+            <div class="section-sys-code">INSPIRED BY ISS LOCKERS</div>
+        </div>
+
+        <div class="dual-grid">
+            <!-- Research Card -->
+            <div class="glass-panel bracket-cyan">
+                <div class="corner-bracket cb-tl"></div>
+                <div class="corner-bracket cb-tr"></div>
+                <div class="corner-bracket cb-bl"></div>
+                <div class="corner-bracket cb-br"></div>
+
+                <span class="card-kicker">WHAT WE LEARNED</span>
+                <h3 class="panel-heading">Research</h3>
+                <p class="body-copy">
+                    Since this isn't something you see in everyday life, most of our research focused on <span class="highlight-cyan">ISS lockers</span>—looking into what materials they use, what they store, how they're designed, and where their limits are. We decided to keep their proven materials and general shape, but <span class="highlight-gold">left out the ventilation system</span>. Skipping ventilation cuts down complexity since these boxes mainly transport supplies rather than live experiments, and vents could become weak points if exposed to a vacuum.
+                </p>
+                <p class="body-copy">
+                    We also researched collapsible boxes online and looked around our school and homes for clever latching ideas. To make sure our transformed shapes would actually be helpful, we studied what life on a moon base would be like and talked with engineers about what crews would need most.
+                </p>
+            </div>
+
+            <!-- Materials Card -->
+            <div class="glass-panel bracket-emerald">
+                <div class="corner-bracket cb-tl"></div>
+                <div class="corner-bracket cb-tr"></div>
+                <div class="corner-bracket cb-bl"></div>
+                <div class="corner-bracket cb-br"></div>
+
+                <span class="card-kicker emerald">FINAL DESIGN</span>
+                <h3 class="panel-heading">Suggested Materials</h3>
+                <p class="body-copy">
+                    Based on the materials already proven inside current ISS lockers, our final design uses two main components:
+                </p>
+
+                <ul class="materials-list">
+                    <li class="material-item">
+                        <div class="material-name">01 // Aluminum Walls &amp; Hinges</div>
+                        <div class="material-detail">
+                            Lightweight, high-strength aluminum panels and hinges built to handle heavy launch forces without bending or cracking.
+                        </div>
+                    </li>
+                    <li class="material-item">
+                        <div class="material-name">02 // Rounded Aluminum Pins</div>
+                        <div class="material-detail">
+                            Smooth, rounded pins that slide easily into the hinges so astronauts can take the panels apart and rebuild them quickly.
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 05: Next Steps & Roadmap -->
+    <section id="next-steps" class="content-section">
+        <div class="section-header">
+            <div>
+                <div class="section-tag">04 // FUTURE IMPROVEMENTS</div>
+                <h2 class="section-title">NEXT STEPS</h2>
+            </div>
+            <div class="section-sys-code">POST-PDR GOALS &amp; V2 UPGRADES</div>
+        </div>
+
+        <div class="dual-grid">
+            <!-- Next Steps v1 (Post-PDR) -->
+            <div class="glass-panel bracket-gold">
+                <div class="corner-bracket cb-tl"></div>
+                <div class="corner-bracket cb-tr"></div>
+                <div class="corner-bracket cb-bl"></div>
+                <div class="corner-bracket cb-br"></div>
+
+                <span class="card-kicker gold">AFTER PRELIMINARY DESIGN REVIEW</span>
+                <h3 class="panel-heading">Next Steps</h3>
+                <p class="body-copy">
+                    After our Preliminary Design Review, our team set several goals to keep improving the prototype—balancing effortless transformation with real-world usefulness on the Moon:
+                </p>
+
+                <ul class="roadmap-list">
+                    <li class="roadmap-item">
+                        <span class="roadmap-index">01</span>
+                        <div class="roadmap-text">
+                            <strong>Easier Wall Sizing:</strong> Adjust the design and sizing of the walls to make the box even easier to use, handle, and transform.
+                        </div>
+                    </li>
+                    <li class="roadmap-item">
+                        <span class="roadmap-index">02</span>
+                        <div class="roadmap-text">
+                            <strong>Upright Side-Locking Piece:</strong> Add a small piece to lock the sides of our box into place when they have been transformed into something else, so that they can stand upright on their own.
+                        </div>
+                    </li>
+                    <li class="roadmap-item">
+                        <span class="roadmap-index">03</span>
+                        <div class="roadmap-text">
+                            <strong>Real-World Versatility:</strong> Keep refining the mechanics so the box is as easy to transform as possible while staying useful in as many real-world lunar situations as possible.
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Next Steps v2 (Structural Hardening) -->
+            <div class="glass-panel bracket-cyan">
+                <div class="corner-bracket cb-tl"></div>
+                <div class="corner-bracket cb-tr"></div>
+                <div class="corner-bracket cb-bl"></div>
+                <div class="corner-bracket cb-br"></div>
+
+                <span class="card-kicker">STRUCTURAL REFINEMENTS</span>
+                <h3 class="panel-heading">Next Steps v2</h3>
+                <p class="body-copy">
+                    Looking closely at how our current prototype handles bumps and impacts during spaceflight, we identified two key structural upgrades:
+                </p>
+
+                <ul class="roadmap-list">
+                    <li class="roadmap-item">
+                        <span class="roadmap-index cyan">V2.1</span>
+                        <div class="roadmap-text">
+                            <strong>Flush Embedded Hinges:</strong> We could embed the hinge pieces to one level and have them not protrude, because that spot is a heavy weak spot for sustained bumping that would likely happen on a spaceship.
+                        </div>
+                    </li>
+                    <li class="roadmap-item">
+                        <span class="roadmap-index cyan">V2.2</span>
+                        <div class="roadmap-text">
+                            <strong>High-Grade Aluminum Alloy:</strong> Right now, our 3D-printed prototype has vulnerable layer lines and snap points. Making the final box out of high-grade aluminum alloy solves those weak points for actual flight conditions.
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 06: Crew Dossier -->
     <section id="crew" class="content-section">
         <div class="section-header">
             <div>
-                <div class="section-tag">04 // DESIGN CREW</div>
+                <div class="section-tag">05 // DESIGN CREW</div>
                 <h2 class="section-title">PROJECT ENGINEERS</h2>
             </div>
-            <div style="font-family: var(--font-mono); color: var(--accent-gold);">4-MEMBER TEAM</div>
+            <div class="section-sys-code">4-MEMBER TEAM</div>
         </div>
 
         <div class="team-grid">
@@ -934,7 +1536,7 @@
                 <div class="corner-bracket cb-br"></div>
                 <div class="team-avatar">👨‍🚀</div>
                 <div class="team-name">Barron Maiman</div>
-                <div class="team-role">CAD & Brochure Designer</div>
+                <div class="team-role">CAD &amp; Brochure Designer</div>
                 <div class="team-bio">Focused on CAD modeling and project brochure creation.</div>
             </div>
 
@@ -954,14 +1556,14 @@
     <!-- Footer -->
     <footer>
         <div>
-            <strong>NASA HUNCH PROJECT</strong> — KINETIC ORIGAMI FLIGHT SYSTEMS
+            <strong>NASA HUNCH PROJECT</strong> — THINKING OUTSIDE THE BOX
         </div>
         <div>
-            SYSTEM READY FOR ISS DEPLOYMENT // 2026
+            1/3 SCALE PROTOTYPE // 2,460,375 MM³ VOLUME
         </div>
     </footer>
 
-    <!-- Interactive Background Particles Script -->
+    <!-- Interactive Background Particles & Navigation Script -->
     <script>
         const pCanvas = document.getElementById('particleCanvas');
         const pCtx = pCanvas.getContext('2d');
@@ -1051,7 +1653,7 @@
         window.addEventListener('scroll', () => {
             const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
             const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            const scrolled = (winScroll / height) * 100;
+            const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
             
             progressLine.style.width = `${scrolled}%`;
 
@@ -1061,6 +1663,22 @@
                 navbar.classList.remove('scrolled');
             }
         });
+
+        /* Mobile Navigation Drawer Toggle */
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        if (mobileMenuBtn && navLinks) {
+            mobileMenuBtn.addEventListener('click', () => {
+                navLinks.classList.toggle('open');
+            });
+
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('open');
+                });
+            });
+        }
     </script>
 </body>
 </html>
